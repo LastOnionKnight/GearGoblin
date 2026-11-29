@@ -7,6 +7,8 @@ using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
 using GearGoblin.Services;
 using GearGoblin.UI;
+using Glasswork;
+using Glasswork.Dalamud;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GearGoblin;
@@ -45,6 +47,7 @@ public sealed class Plugin : IDalamudPlugin
     public IStatusPanelInjector StatusPanel { get; }
     public BrandResources Brand { get; }
     public Theme.FontAtlasManager Fonts { get; }
+    public GlassworkHost GlassworkHost { get; }
 
     private readonly MainWindow mainWindow;
 
@@ -60,6 +63,9 @@ public sealed class Plugin : IDalamudPlugin
         StatusPanel = Provider.GetRequiredService<IStatusPanelInjector>();
         Brand       = new BrandResources();
         Fonts       = new Theme.FontAtlasManager(pluginInterface);
+        GlassworkHost = new GlassworkHost(pluginInterface, DalamudServices.Log);
+        GlassworkHost.Look = Look.Eorzea();
+        GlassworkHost.FollowGameTheme = true;
 
         mainWindow = new MainWindow(this);
         WindowSystem.AddWindow(mainWindow);
@@ -80,6 +86,7 @@ public sealed class Plugin : IDalamudPlugin
         StatusPanel.Dispose();
         Fonts.Dispose();
         Brand.Dispose();
+        GlassworkHost.Dispose();
 
         DalamudServices.PluginInterface.UiBuilder.Draw         -= DrawUI;
         DalamudServices.PluginInterface.UiBuilder.OpenConfigUi -= ToggleMain;
@@ -315,5 +322,10 @@ public sealed class Plugin : IDalamudPlugin
 
     public void ToggleMain() => mainWindow.Toggle();
 
-    private void DrawUI() => WindowSystem.Draw();
+    private void DrawUI()
+    {
+        GlassworkHost.BeginFrame();
+        WindowSystem.Draw();
+        GlassworkHost.EndFrame();
+    }
 }

@@ -57,4 +57,23 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Reference Include="Glasswork">
+      <HintPath>lib\Glasswork.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Glasswork.Dalamud">
+      <HintPath>lib\Glasswork.Dalamud.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Glasswork.Glass">
+      <HintPath>lib\Glasswork.Glass.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Glasswork.Backend">
+      <HintPath>lib\Glasswork.Backend.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
 </Project>

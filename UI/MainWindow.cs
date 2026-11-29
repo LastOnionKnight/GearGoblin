@@ -102,13 +102,24 @@ public sealed class MainWindow : Window, IDisposable
         // The window stays movable (FFXIV runs ConfigWindowsMoveFromTitleBarOnly
         // = false, plus our custom titlebar drag) and /tt reopens it if closed.
         // The ###GearGoblinMain layout id is unaffected (it comes from Begin()).
-        Flags = ImGuiWindowFlags.NoTitleBar;
+        Flags = WindowChrome.Flags(plugin.GlassworkHost.Look, ImGuiWindowFlags.NoTitleBar);
+    }
+
+    public override void PreDraw()
+    {
+        WindowChrome.Push(plugin.GlassworkHost.Look);
+    }
+
+    public override void PostDraw()
+    {
+        WindowChrome.Pop(plugin.GlassworkHost.Look);
     }
 
     public void Dispose() { }
 
     public override void Draw()
     {
+        WindowChrome.DrawBody(plugin.GlassworkHost.Look);
         // Collapse: lock the window height to just the titlebar band. Constraint
         // changes apply on the next frame (Dalamud reads SizeConstraints before
         // Begin), so the shrink/grow is one frame behind the click — imperceptible.

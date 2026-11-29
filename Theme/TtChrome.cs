@@ -70,16 +70,16 @@ public static class TtChrome
 
     public static void Push()
     {
-        ImGui.PushStyleColor(ImGuiCol.WindowBg,         Bg);
-        ImGui.PushStyleColor(ImGuiCol.ChildBg,          Sink);
-        ImGui.PushStyleColor(ImGuiCol.FrameBg,          Bg2);
+        ImGui.PushStyleColor(ImGuiCol.WindowBg,         new Vector4(0, 0, 0, 0)); // Glasswork renders the glass backing
+        ImGui.PushStyleColor(ImGuiCol.ChildBg,          Rgba(0x0a, 0x14, 0x22, 0.45f));
+        ImGui.PushStyleColor(ImGuiCol.FrameBg,          Rgba(0x0d, 0x18, 0x28, 0.60f));
         ImGui.PushStyleColor(ImGuiCol.FrameBgHovered,   Panel);
         ImGui.PushStyleColor(ImGuiCol.FrameBgActive,    Panel);
-        ImGui.PushStyleColor(ImGuiCol.TitleBg,          Panel2);
-        ImGui.PushStyleColor(ImGuiCol.TitleBgActive,    Panel2);
-        ImGui.PushStyleColor(ImGuiCol.Tab,              Bg);
-        ImGui.PushStyleColor(ImGuiCol.TabActive,        Panel);
-        ImGui.PushStyleColor(ImGuiCol.TabHovered,       Panel);
+        ImGui.PushStyleColor(ImGuiCol.TitleBg,          Rgba(0x14, 0x25, 0x39, 0.70f));
+        ImGui.PushStyleColor(ImGuiCol.TitleBgActive,    Rgba(0x14, 0x25, 0x39, 0.85f));
+        ImGui.PushStyleColor(ImGuiCol.Tab,              Rgba(0x0a, 0x13, 0x20, 0.50f));
+        ImGui.PushStyleColor(ImGuiCol.TabActive,        Rgba(0x10, 0x1d, 0x30, 0.85f));
+        ImGui.PushStyleColor(ImGuiCol.TabHovered,       Rgba(0x14, 0x25, 0x39, 0.75f));
         ImGui.PushStyleColor(ImGuiCol.Separator,        Line);
         ImGui.PushStyleColor(ImGuiCol.Text,             Fg);
     }
