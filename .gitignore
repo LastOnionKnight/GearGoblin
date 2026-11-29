@@ -40,3 +40,4 @@ addon/
 graphify-out/
 *.rar
 *.patch
+!lib/*.dll
