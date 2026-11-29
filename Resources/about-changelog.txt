@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.6.4] - 2026-11-29
+- **Evercold 8.0 Readiness**: Added Bastion (BAS) and Zephyr (ZEP) combat profiles with baseline stat weight stubs and custom 80x80 soul crystals.
+- **Glasswork D3D11 Engine**: Prepared UI hooks for GPU-accelerated refraction and role-colored badges.
+- **Trinity Synchronization**: Lockstep parity with GearGoblin.Core and TonberryTactics web companion.
+
+## [1.6.3] - 2026-09-09
+- **Lockstep Patch**: Version bump to sync with FFXIV Patch 2026.09.09.
+- **Materia Calculation Tuning**: Refined overcap warning thresholds for Dawntrail endgame sets.
+
 ## [1.6.2] - 2026-08-20
 - **Character Identity & Plan Persistence**: Paired plans are now saved per character (`ContentId`) and job rather than using a hardcoded placeholder. Rejects imports when character identity is unavailable.
 - **Command Lifecycle**: Ensured all command families (`/tt*`, `/tactics*`, `/goblin*`) are fully unregistered upon plugin disposal to prevent memory leaks or command conflicts.
