@@ -13,12 +13,12 @@ public static class TtChrome
 {
     // ── Phase 3 Palette ──────────────────────────────────────────────────
 
-    // Background & Panels
-    public static readonly Vector4 Bg       = Rgb(0x0a, 0x13, 0x20); // #0a1320
-    public static readonly Vector4 Bg2      = Rgb(0x0d, 0x18, 0x28); // #0d1828
-    public static readonly Vector4 Panel    = Rgb(0x10, 0x1d, 0x30); // #101d30
-    public static readonly Vector4 Panel2   = Rgb(0x14, 0x25, 0x39); // #142539
-    public static readonly Vector4 Sink     = Rgb(0x0a, 0x14, 0x22); // #0a1422
+    // Background & Panels (Translucent for Glasswork Direct3D 11 glass surface)
+    public static readonly Vector4 Bg       = Rgba(0x0a, 0x13, 0x20, 0.40f);
+    public static readonly Vector4 Bg2      = Rgba(0x0d, 0x18, 0x28, 0.50f);
+    public static readonly Vector4 Panel    = Rgba(0x10, 0x1d, 0x30, 0.55f);
+    public static readonly Vector4 Panel2   = Rgba(0x14, 0x25, 0x39, 0.65f);
+    public static readonly Vector4 Sink     = Rgba(0x0a, 0x14, 0x22, 0.45f);
 
     // Lines & Borders
     public static readonly Vector4 Line       = Rgb(0x22, 0x38, 0x4f); // #22384f

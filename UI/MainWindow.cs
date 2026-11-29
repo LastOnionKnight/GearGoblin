@@ -119,7 +119,9 @@ public sealed class MainWindow : Window, IDisposable
 
     public override void Draw()
     {
-        WindowChrome.DrawBody(plugin.GlassworkHost.Look);
+        var look = plugin.GlassworkHost.Look;
+        plugin.GlassworkHost.DrawWindowBackground(22f, 0.55f, look.IsLight);
+        WindowChrome.DrawBody(look);
         // Collapse: lock the window height to just the titlebar band. Constraint
         // changes apply on the next frame (Dalamud reads SizeConstraints before
         // Begin), so the shrink/grow is one frame behind the click — imperceptible.
@@ -370,7 +372,13 @@ public sealed class MainWindow : Window, IDisposable
         identityDrawList.AddRectFilled(
             identityMin,
             new Vector2(identityMin.X + identitySize.X, identityMin.Y + identitySize.Y),
-            ImGui.GetColorU32(Theme.TtChrome.Sink));
+            ImGui.GetColorU32(Theme.TtChrome.Sink),
+            8f);
+        identityDrawList.AddRect(
+            identityMin,
+            new Vector2(identityMin.X + identitySize.X, identityMin.Y + identitySize.Y),
+            ImGui.GetColorU32(Theme.TtChrome.LineSoft),
+            8f);
         
         // Add some top padding
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() + 10f);
